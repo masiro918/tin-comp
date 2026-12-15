@@ -484,7 +484,8 @@ get_char_from_str:
 	ret
 	.section	.rodata
 .L_format:
-	.string	"%s"
+	 .string	"%s"
+	/* .string		"%99[^\n]" */
 	.text
 	.globl	input_str
 	.type	input_str, @function
@@ -514,6 +515,7 @@ input_str:
 .L_exit:
 	leave
 	ret
+
 	.globl	create_empty_str
 	.type	create_empty_str, @function
 create_empty_str:
